@@ -1,22 +1,39 @@
-#include <stdio.h>
-#include <string.h>
-
 /*Q100: Print all sub-strings of a string.
 
+Input 1:
+abc
+Output 1:
+a,ab,abc,b,bc,c
 */
 
 #include <stdio.h>
+#include <string.h>
 
 int main()
 {
-    char s[100];
-    int i, j, k, n;
-    scanf("%99s", s);
-    n=strlen(s);
-    for(i=0;i<n;i++)for(j=i;j<n;j++)
+    char str[100];
+    int i, j, k, n, first = 1;
+
+    scanf("%s", str);
+    n = strlen(str);
+
+    for(i = 0; i < n; i++)
     {
-        for(k=i;k<=j;k++)putchar(s[k]);
-        if(!(i==n-1&&j==n-1))printf(", ");
+        for(j = i; j < n; j++)
+        {
+            if(first == 0)
+            {
+                printf(",");
+            }
+
+            for(k = i; k <= j; k++)
+            {
+                printf("%c", str[k]);
+            }
+
+            first = 0;
+        }
     }
+
     return 0;
 }
