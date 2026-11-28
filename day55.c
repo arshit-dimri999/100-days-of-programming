@@ -1,58 +1,28 @@
-/*Q105: Write a program to take an integer array nums of size n, and print the majority element. The majority element is the element that appears strictly more than n/2 times. Print -1 if no such element exists.
+/*Q109: Write a program to take an integer array arr and an integer k as inputs. Print the maximum sum of all the subarrays of size k.
 
 Input 1:
-3
-3 2 3
+n, array elements, k
 Output 1:
-3
+maximum subarray sum
 
-Input 2:
-7
-2 2 1 1 1 2 2
-Output 2:
-2
-
-Input 3:
-8
-2 2 1 1 1 2 2 3
-Output 3:
--1
 */
 
 #include <stdio.h>
 
 int main()
 {
-    int nums[100], n;
-    int i, j, count, majority = -1;
-
-    scanf("%d", &n);
-
-    for(i = 0; i < n; i++)
+    int n, k, i, j, sum, maxSum; int a[100];
+    printf("Enter size: "); scanf("%d", &n);
+    for(i=0;i<n;i++) scanf("%d", &a[i]);
+    printf("Enter k: "); scanf("%d", &k);
+    maxSum = -2147483647;
+    for(i=0;i<=n-k;i++)
     {
-        scanf("%d", &nums[i]);
+        sum=0;
+        for(j=i;j<i+k;j++) sum += a[j];
+        if(sum>maxSum) maxSum=sum;
     }
-
-    for(i = 0; i < n; i++)
-    {
-        count = 0;
-
-        for(j = 0; j < n; j++)
-        {
-            if(nums[i] == nums[j])
-            {
-                count++;
-            }
-        }
-
-        if(count > n / 2)
-        {
-            majority = nums[i];
-            break;
-        }
-    }
-
-    printf("%d", majority);
+    printf("%d", maxSum);
 
     return 0;
 }
